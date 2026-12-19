@@ -9,11 +9,6 @@ module instr_mem (
 
         $display("Loading firmware...");
         $readmemh("build/firmware.hex", mem);
-
-        $display("mem[0] = %h", mem[0]);
-        $display("mem[1] = %h", mem[1]);
-        $display("mem[2] = %h", mem[2]);
-        $display("mem[3] = %h", mem[3]);
         
     end
 

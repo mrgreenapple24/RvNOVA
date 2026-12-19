@@ -180,3 +180,12 @@ All notable changes to the RvNOVA RISC-V CPU project will be documented in this 
   - `firmware/` files shifted to sub-directory `firmware/core/`.
   - `firmware/testbenches/` created for software-driven tests.
   - `sim/unit DUTs/tb_lsu.v` and `sim/unit DUTs/tb_pc.v` added as individual unit tests for the `rtl/core/load_store_unit.v` and `rtl/core/pc_mux.v` modules respectively.
+
+## [2.0.1] - 2026-07-01
+
+### Fixed
+- Phase 3: Verification and Compliance.
+  - Modified `sim/SoC DUTs/tb_rvnova_soc.v` to remove dependancy on register-read values, instead reads from RAM.
+  - ALL written firmware must write final result and write PASS/FAIL signal to RAM for testbench.
+  - Created header `firmware/core/test.h` for software-driven tests.
+  - Populated `firmware/testbenches/[TEST]/main.c` for all 41 instructions in RV32I Base Instruction set.
