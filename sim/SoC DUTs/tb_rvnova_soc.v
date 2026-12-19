@@ -13,6 +13,13 @@ module tb_rvnova_soc;
 
     localparam TEST_PASS = 32'h0DEADBED;
     localparam TEST_FAIL = 32'hB0B0B0B0;
+    // Branch predictor monitor attached to the SoC CPU signals
+    branch_predictor_tb bp_soc (
+        .clk(clk),
+        .rst_n(rst_n),
+        .pc(dut.cpu.pc_out),
+        .instr(dut.cpu.instr_in)
+    );
 
     always #5 clk = ~clk;
 
@@ -29,7 +36,6 @@ module tb_rvnova_soc;
 
         if (dut.dmem.mem[0] == TEST_PASS) begin          // 0DEADBED is our hex code for test passing. B0B0B0B0 is our hex code for fail. this is written to firmware
             $display("passed");
-            $finish;
         end
 
         else if (dut.dmem.mem[0] == TEST_FAIL) begin
@@ -40,6 +46,10 @@ module tb_rvnova_soc;
         else 
             $fatal(1, "fault occurred");
 
+        // Print predictor report for SoC run
+        bp_soc.report();
+
+        $finish;
     end
 
 endmodule

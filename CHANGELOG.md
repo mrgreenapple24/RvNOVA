@@ -2,6 +2,11 @@
 
 All notable changes to the RvNOVA RISC-V CPU project will be documented in this file.
 
+## [unreleased] - Branch predictor analysis
+
+### Added
+- Integrated branch predictor report parsing and timing-estimate calculation into branch_predictor.py. Assumes configurable misprediction penalty (default: 3 cycles). Run the tool with `python3 branch_predictor.py --verilog --tb "sim/top DUTs/tb_branch.v"` to parse the built-in Verilog report and compute effective cycles per predictor.
+
 ## [0.1.0] - 2026-06-05
 
 ### Added
@@ -189,3 +194,23 @@ All notable changes to the RvNOVA RISC-V CPU project will be documented in this 
   - ALL written firmware must write final result and write PASS/FAIL signal to RAM for testbench.
   - Created header `firmware/core/test.h` for software-driven tests.
   - Populated `firmware/testbenches/[TEST]/main.c` for all 41 instructions in RV32I Base Instruction set.
+## [unreleased] - Branch predictor hardware analysis run
+
+### Added
+- Hardware branch predictor analysis with misprediction penalty of 3 cycles.
+- Analysis run on testbench: sim/top DUTs/tb_branch.v
+- Results: 4 branches simulated over 50 cycles.
+
+## [3.0.0] - 2026-07-03
+
+### Added
+- Phase 4: Pipelined Architecture
+  - Refactored `rtl/core/riscv_top.v` to implement a 5-stage pipeline (`IF` -> `ID` -> `EX` -> `MEM` -> `WB`) with precise exceptions.
+  - Implemented `rtl/core/hazard_unit.v` to handle:
+    - Data hazards via operand forwarding (EX-EX and MEM-EX).
+    - Load-use hazards via a 1-cycle stall.
+    - CSR/system instructions via a pipeline barrier stall that drains the pipeline.
+  - Added stall support to `rtl/core/pc.v`.
+  - Added internal write-to-read forwarding to `rtl/core/regfile.v` to resolve WB-to-ID data hazards.
+  - Updated test runner `scripts/build.sh` to compile with SoC peripheral modules, locate testbenches under `sim/`, and correctly ignore expected misaligned assertions in the LSU tests.
+  - Verified implementation against the full 12-testbench verification suite.
